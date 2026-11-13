@@ -187,6 +187,10 @@ h1, h2, h3, h4 { font-family: var(--hw-display); font-weight: 400; color: var(--
 .hw-wordmark-accent { font-family: var(--hw-script); font-size: clamp(24px, 2.8vw, 30px); color: var(--hw-primary); margin: -6px 0 0 clamp(22px, 3vw, 36px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hw-nav { flex: 1; display: flex; justify-content: center; align-items: center; column-gap: clamp(18px, 2.8vw, 40px); row-gap: 6px; flex-wrap: wrap; }
 .hw-nav a { position: relative; font-size: 15px; font-weight: 500; color: var(--hw-ink); padding: 8px 0; white-space: nowrap; }
+/* The rentals link reads the merchant's heading, up to 80 characters: cut
+   short on one line so it can't wrap the bar. Not in the phone menu, where
+   a long one wraps. */
+.hw-nav a.hw-nav-cap { max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
 .hw-nav a:hover { color: var(--hw-primary); }
 .hw-nav a.active::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: var(--hw-ink); }
 .hw-header-tools { display: flex; align-items: center; gap: 2px; flex: none; margin-left: auto; margin-right: -8px; }
@@ -238,6 +242,10 @@ body[data-menu="1"] { overflow: hidden; }
 .hw-compare { font-size: 12px; color: var(--hw-muted-2); text-decoration: line-through; white-space: nowrap; }
 .hw-price-from { font-size: 12px; color: var(--hw-muted); }
 .hw-card-foot { padding-top: 8px; display: flex; }
+/* A rental card's price line is a sentence, so it wraps; its button sits at the foot. */
+.hw-rent .hw-price { white-space: normal; }
+.hw-rent .hw-card-price { margin-top: 0; }
+.hw-rent .hw-card-foot { margin-top: auto; }
 .hw-card-btn { width: 100%; min-height: 40px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 8px; line-height: 1.2; text-align: center; }
 .hw-card-btn.is-add { background: transparent; color: var(--hw-ink); border: 1px solid var(--hw-ink); }
 .hw-card-btn.is-add:hover { background: var(--hw-ink); color: var(--hw-surface); }
