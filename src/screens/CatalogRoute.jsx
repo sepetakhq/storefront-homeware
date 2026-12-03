@@ -1,13 +1,13 @@
 import { Link, useSearchParams } from 'react-router-dom';
 
-import { useCategories, useProducts } from '@sepetakhq/storefront-kit/hooks/queries';
+import { useCategories, useProducts, useRentals } from '@sepetakhq/storefront-kit/hooks/queries';
 import { useConfig } from '@sepetakhq/storefront-kit/config/ConfigProvider';
 
 import ProductCard from '../components/ProductCard.jsx';
 import { Tile } from '../components/Tile.jsx';
 import { Img, SIZES } from '../ui/Img.jsx';
 import { EmptyState, ErrorState, InlineError, ProductGridSkeleton } from '../ui/states.jsx';
-import { SORTS, catalogChips, catalogTitle, categorySpec, sectionText, sortOrDefault } from '../lib/copy.js';
+import { SORTS, catalogChips, catalogTitle, categorySpec, RENTALS_ID, sectionText, sortOrDefault } from '../lib/copy.js';
 
 /**
  * The design's collections, above the unfiltered catalogue: one tile per
@@ -53,6 +53,8 @@ export default function CatalogRoute() {
   const sort = sortOrDefault(params.get('sort'));
   const sale = params.get('sale') === '1';
   const q = (params.get('q') ?? '').trim();
+  // A rent-only shop has no products: point at what it does have.
+  const rentalsLink = useRentals().data?.items?.length > 0 && !q;
 
   const { brand, copy } = useConfig();
   const promoTitle = sectionText(brand.sections, 'promo_title');
@@ -150,9 +152,16 @@ export default function CatalogRoute() {
             title={sale ? 'Belum ada promo saat ini' : 'Belum ada produk yang cocok'}
             body={q ? `Tidak ada produk bernama “${q}”. Coba kata kunci lain atau pilih kategori.` : sale ? 'Promo berikutnya akan muncul di sini.' : 'Coba kategori lain atau lihat semua produk.'}
             action={
-              <Link to="/katalog" className="hw-btn hw-btn-primary">
-                Lihat semua produk
-              </Link>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'center' }}>
+                <Link to="/katalog" className="hw-btn hw-btn-primary">
+                  Lihat semua produk
+                </Link>
+                {rentalsLink && (
+                  <Link to={`/#${RENTALS_ID}`} className="hw-btn hw-btn-outline">
+                    {sectionText(brand.sections, 'rentals_title')}
+                  </Link>
+                )}
+              </div>
             }
           />
         ) : (

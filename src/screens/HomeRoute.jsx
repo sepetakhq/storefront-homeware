@@ -22,6 +22,7 @@ export const RAIL_ARROWS_AFTER = 4;
 /** The home page is the section list the merchant published, in order. */
 export default function HomeRoute() {
   const { data, isPending, isError, error, refetch } = useHome();
+  const rentals = useRentals();
 
   if (isPending) return <HomeSkeleton />;
   if (isError) {
@@ -32,7 +33,19 @@ export default function HomeRoute() {
     );
   }
   const sections = (data?.sections ?? []).filter(renders);
-  if (sections.length === 0) return <EmptyHome />;
+  if (sections.length === 0) {
+    // A rent-only shop: its rentals are the home page. Wait for them rather
+    // than flash "being set up" first.
+    if (rentals.isPending) return <HomeSkeleton />;
+    if (rentals.data?.items?.length) {
+      return (
+        <main>
+          <Rentals />
+        </main>
+      );
+    }
+    return <EmptyHome />;
+  }
   // The hero's featured card is the first product the page lists; the first
   // grid is the one that carries the category chips.
   const firstGrid = sections.find((s) => s.type === 'grid' || s.type === 'carousel');
@@ -621,7 +634,6 @@ function EmptyHome() {
           }
         />
       </div>
-      <Rentals />
     </main>
   );
 }
