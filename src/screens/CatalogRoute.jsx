@@ -7,7 +7,7 @@ import ProductCard from '../components/ProductCard.jsx';
 import { Tile } from '../components/Tile.jsx';
 import { Img, SIZES } from '../ui/Img.jsx';
 import { EmptyState, ErrorState, InlineError, ProductGridSkeleton } from '../ui/states.jsx';
-import { SORTS, catalogChips, catalogTitle, categorySpec, RENTALS_ID, sectionText, sortOrDefault } from '../lib/copy.js';
+import { SORTS, catalogChips, catalogTitle, categorySpec, sectionText, sortOrDefault } from '../lib/copy.js';
 
 /**
  * The design's collections, above the unfiltered catalogue: one tile per
@@ -153,7 +153,7 @@ export default function CatalogRoute() {
             body={q ? `Tidak ada produk bernama “${q}”. Coba kata kunci lain atau pilih kategori.` : sale ? 'Promo berikutnya akan muncul di sini.' : rentalsLink ? null : 'Coba kategori lain atau lihat semua produk.'}
             action={
               rentalsLink ? (
-                <Link to={`/#${RENTALS_ID}`} className="hw-btn hw-btn-primary">
+                <Link to="/sewa" className="hw-btn hw-btn-primary">
                   {sectionText(brand.sections, 'rentals_title')}
                 </Link>
               ) : (
