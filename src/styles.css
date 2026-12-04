@@ -75,6 +75,7 @@
   --sp-muted: var(--hw-muted);
   --sp-line: var(--hw-line-2);
   --sp-paper: var(--hw-white);
+  --sp-page: var(--hw-surface);
   --sp-soft: var(--hw-soft);
   --sp-danger: var(--hw-error);
   --sp-radius: 12px;
