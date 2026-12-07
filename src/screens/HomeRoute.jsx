@@ -126,10 +126,10 @@ function OrnamentHead({ title, sub }) {
 function SeeAll({ to = '/katalog', children }) {
   return (
     <div className="hw-see-row">
-      <Link to={to} className="hw-see-all">
+      <BookLink href={to} className="hw-see-all">
         {children}
         <Icon name="arrow" size={16} strokeWidth={2} />
-      </Link>
+      </BookLink>
     </div>
   );
 }
@@ -569,7 +569,10 @@ function Banner({ banner }) {
  */
 export function Rentals() {
   const { brand } = useConfig();
-  const items = useRentals().data?.items ?? [];
+  const { data } = useRentals();
+  const items = data?.items ?? [];
+  // The cards are a few of them; the booking page lists the rest.
+  const more = typeof data?.total === 'number' && data.total > items.length;
   const ref = useRef(null);
   const { hash } = useLocation();
   // The header's link can arrive before this section has data; jump once it does.
@@ -614,6 +617,7 @@ export function Rentals() {
           </article>
         ))}
       </div>
+      {more && <SeeAll to={data.book_url}>{sectionText(brand.sections, 'rentals_see_all')}</SeeAll>}
     </section>
   );
 }
